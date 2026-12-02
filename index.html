@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academic Performance Expert System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Academic Performance Expert System</h1>
+      <p>A rule-based academic advisor. Enter a student's record to get an evaluation, an explanation and a personal improvement plan.</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-check-btn" aria-selected="true">Check performance</button>
+      <button type="button" role="tab" id="tab-history-btn" aria-selected="false">Prediction history</button>
+    </nav>
+
+    <!-- ================= TAB 1: CHECK PERFORMANCE ================= -->
+    <section id="tab-check">
+      <form id="student-form" class="panel">
+        <fieldset>
+          <legend>Student details</legend>
+          <div class="grid">
+            <div><label for="name">Student name</label>
+              <input type="text" id="name" maxlength="60" placeholder="e.g. Ayesha Khan" required></div>
+            <div><label for="roll">Roll number</label>
+              <input type="text" id="roll" maxlength="30" placeholder="e.g. CS-2024-017"></div>
+            <div><label for="cls">Class / semester</label>
+              <input type="text" id="cls" maxlength="30" placeholder="e.g. BS CS, Semester 3"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Academic record</legend>
+          <div class="grid">
+            <div><label for="attendance">Attendance (%)</label>
+              <input type="number" id="attendance" min="0" max="100" step="1" required></div>
+            <div><label for="marks">Previous exam marks (%)</label>
+              <input type="number" id="marks" min="0" max="100" step="1" required></div>
+            <div><label for="quiz">Quiz marks (%)</label>
+              <input type="number" id="quiz" min="0" max="100" step="1" required></div>
+            <div><label for="assignments">Assignment completion (%)</label>
+              <input type="number" id="assignments" min="0" max="100" step="1" required></div>
+            <div><label for="punctuality">Submits work on time</label>
+              <select id="punctuality"><option>Always</option><option selected>Usually</option><option>Sometimes</option><option>Rarely</option></select></div>
+            <div><label for="participation">Class participation</label>
+              <select id="participation"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Study habits</legend>
+          <div class="grid">
+            <div><label for="hours">Study hours per day</label>
+              <input type="number" id="hours" min="0" max="16" step="0.5" required></div>
+            <div><label for="focus">Attentive study time (%)</label>
+              <input type="number" id="focus" min="0" max="100" step="1" required>
+              <small>Share of study time spent fully focused</small></div>
+            <div><label for="revision">Revision habit</label>
+              <select id="revision"><option>Daily</option><option selected>Weekly</option><option>Before exams only</option><option>Never</option></select></div>
+            <div><label for="doubts">Asks teachers about doubts</label>
+              <select id="doubts"><option>Often</option><option selected>Sometimes</option><option>Rarely</option><option>Never</option></select></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Lifestyle</legend>
+          <div class="grid">
+            <div><label for="sleep">Sleep hours per night</label>
+              <input type="number" id="sleep" min="0" max="16" step="0.5" required></div>
+            <div><label for="phone">Phone / social media hours per day</label>
+              <input type="number" id="phone" min="0" max="16" step="0.5" required></div>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="primary">Evaluate performance</button>
+          <button type="reset" class="secondary">Clear form</button>
+        </div>
+      </form>
+
+      <section id="result" class="panel" hidden aria-live="polite"></section>
+    </section>
+
+    <!-- ================= TAB 2: PREDICTION HISTORY ================= -->
+    <section id="tab-history" hidden>
+      <div class="panel">
+        <div id="stats" class="stats"></div>
+        <div class="toolbar">
+          <input type="search" id="search" placeholder="Search by name or roll number" aria-label="Search history">
+          <select id="filter" aria-label="Filter by result">
+            <option value="">All results</option>
+            <option>Excellent Performance</option>
+            <option>Good Performance</option>
+            <option>Average Performance</option>
+            <option>Poor Performance</option>
+          </select>
+          <button type="button" id="csv-btn" class="secondary">Download CSV</button>
+          <button type="button" id="clear-btn" class="danger">Clear all</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Date</th><th>Student</th><th>Roll no.</th><th>Result</th><th>Score</th><th></th></tr></thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+        <p id="history-empty" class="muted" hidden></p>
+        <p class="muted small">History is saved in this browser only. Clearing browser data removes it.</p>
+      </div>
+      <section id="detail" class="panel" hidden></section>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
